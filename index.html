@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دفترك — معاك كام للشركة وكام بتاعك</title>
+<meta name="description" content="دفترك: سجّل كل أوردر بتاخده وأنت شغال، واعرف في أي لحظة معاك كام كاش للشركة وكام بتاعك انت، وكل خصم اتحط عليك. البيانات على موبايلك بس.">
+<meta name="theme-color" content="#F6F3ED">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="دفترك">
+<meta property="og:type" content="website">
+<meta property="og:title" content="دفترك — معاك كام للشركة وكام بتاعك">
+<meta property="og:description" content="سجّل أوردراتك وخصوماتك في ثانية، واعرف حقك وحق الشركة في أي وقت.">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M6.4 3.6h9.2a2 2 0 0 1 2 2v14.8H6.4a2 2 0 0 1-2-2V5.6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7"/><path d="M8.4 8.2h6.4M8.4 12h6.4M8.4 15.8h3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </span>
+    <span class="brand-name">دفترك</span>
+  </div>
+  <button type="button" class="icon-btn" id="btn-settings" aria-label="الإعدادات والبيانات">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.1" stroke="currentColor" stroke-width="1.8"/><path d="M19.2 13.4a7.4 7.4 0 0 0 0-2.8l1.5-1.1-1.6-2.8-1.8.7a7.4 7.4 0 0 0-2.4-1.4L14.6 4h-3.2l-.3 2.4c-.9.3-1.7.8-2.4 1.4l-1.8-.7-1.6 2.8 1.5 1.1a7.4 7.4 0 0 0 0 2.8l-1.5 1.1 1.6 2.8 1.8-.7c.7.6 1.5 1.1 2.4 1.4l.3 2.4h3.2l.3-2.4c.9-.3 1.7-.8 2.4-1.4l1.8.7 1.6-2.8-1.5-1.1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+
+<main id="main">
+
+  <!-- ================= اليوم ================= -->
+  <section class="view" id="view-today">
+
+    <div class="banner" id="overnight" hidden>
+      <p id="overnight-text">اليوم اللي فات لسه مفتوح.</p>
+      <button type="button" class="link-btn" id="btn-close-overnight">اقفله</button>
+    </div>
+
+    <div id="hero-block" hidden>
+      <div class="hero">
+        <p class="hero-label">كاش الشركة معاك</p>
+        <p class="hero-value"><span id="cash-in-hand">0</span><span class="hero-unit">جنيه</span></p>
+        <p class="hero-sub">وحقك اللي لسه عندهم: <strong id="due-now">0</strong> جنيه</p>
+
+        <div class="cap" id="cap-wrap" hidden>
+          <div class="cap-head">
+            <span id="cap-text">السقف</span>
+            <span id="cap-left">—</span>
+          </div>
+          <div class="cap-track"><div class="cap-fill" id="cap-fill"></div></div>
+          <button type="button" class="cap-edit" id="btn-edit-cap">تعديل السقف</button>
+        </div>
+        <button type="button" class="hero-link" id="btn-set-cap" hidden>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5.6v12.8M5.6 12h12.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+          حط سقف المحفظة اللي الشركة قالته
+        </button>
+      </div>
+
+      <div class="payday" id="payday-chip" hidden>
+        <span id="payday-text">—</span>
+        <button type="button" class="link-btn" id="btn-payout">استلمت حقي</button>
+      </div>
+    </div>
+
+    <div id="day-empty">
+      <p class="kicker">قبل ما تتحرك</p>
+      <h1>معاك كام؟ ومنه كام بتاعك؟</h1>
+      <p class="lede">دفترك بيسجّل كل أوردر بتاخده: العميل دفع كام، وحقك كام، وأي مبلغ اتخصم منك. في أي لحظة تعرف معاك كام كاش للشركة، وكام ده حقك انت.</p>
+      <button type="button" class="btn btn-primary btn-xl" id="btn-start-day">ابدأ اليوم</button>
+      <p class="micro">كل حاجة على موبايلك. مفيش حساب، مفيش نت، ومفيش حد تاني بيشوفها.</p>
+      <ul class="first-points">
+        <li><span class="first-dot" aria-hidden="true"></span><div><strong>العميل دفع كام كاش</strong><span>ده اللي معاك للشركة، وهو أول رقم بتشيل همه.</span></div></li>
+        <li><span class="first-dot" aria-hidden="true"></span><div><strong>حقك في الأوردر</strong><span>ده اللي ليك انت، وبيتجمع لحد يوم القبض.</span></div></li>
+        <li><span class="first-dot" aria-hidden="true"></span><div><strong>أي خصم</strong><span>بالسبب والتاريخ، عشان يبقى معاك ورق لو حصل كلام.</span></div></li>
+      </ul>
+    </div>
+
+    <div id="day-idle" hidden>
+      <div class="idle-card">
+        <h2 id="idle-title">مفيش يوم مفتوح</h2>
+        <p id="idle-text">ابدأ يوم جديد وكل أوردر بيتحسب لوحده.</p>
+        <button type="button" class="btn btn-primary btn-lg" id="btn-start-day-2">ابدأ يوم جديد</button>
+      </div>
+      <div class="last-card" id="last-day" hidden></div>
+    </div>
+
+    <div id="day-active" hidden>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">أوردرات النهاردة</span>
+          <span class="stat-value" id="today-orders">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">حقك النهاردة</span>
+          <span class="stat-value" id="today-earned">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">بنزين النهاردة</span>
+          <span class="stat-value" id="today-fuel">—</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-add" id="btn-add-order">
+        <span class="plus" aria-hidden="true">+</span> أوردر
+      </button>
+
+      <div class="quick">
+        <button type="button" class="quick-btn" id="btn-add-deduction">
+          <span class="quick-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          اتخصم مني
+        </button>
+        <button type="button" class="quick-btn" id="btn-handover">
+          <span class="quick-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 12h11M11 7l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          سلّمت كاش
+        </button>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">أوردرات النهاردة</h2>
+        <ul class="entry-list" id="today-list"></ul>
+        <p class="list-empty" id="today-empty">لسه مفيش أوردرات. أول أوردر بيظهر هنا.</p>
+      </div>
+
+      <button type="button" class="btn btn-outline" id="btn-end-day">اقفل اليوم</button>
+    </div>
+  </section>
+
+  <!-- ================= السجل ================= -->
+  <section class="view" id="view-history" hidden>
+    <h1 class="view-title">سجلك</h1>
+    <div class="totals">
+      <div class="total-card">
+        <span class="total-label">النهاردة</span>
+        <strong class="total-value" id="sum-today">—</strong>
+        <span class="total-sub" id="sum-today-sub">مفيش أوردرات</span>
+      </div>
+      <div class="total-card">
+        <span class="total-label">الأسبوع</span>
+        <strong class="total-value" id="sum-week">—</strong>
+        <span class="total-sub" id="sum-week-sub">مفيش أيام</span>
+      </div>
+      <div class="total-card">
+        <span class="total-label">الشهر</span>
+        <strong class="total-value" id="sum-month">—</strong>
+        <span class="total-sub" id="sum-month-sub">مفيش أيام</span>
+      </div>
+    </div>
+    <div id="history-body"></div>
+  </section>
+
+  <!-- ================= الخصومات ================= -->
+  <section class="view" id="view-deductions" hidden>
+    <h1 class="view-title">الخصومات</h1>
+    <p class="view-sub">كل مبلغ اتخصم منك، بالسبب اللي قالوه لك والتاريخ. ده اللي يبقى معاك لو حصل كلام.</p>
+
+    <div class="deduction-total">
+      <span>اتخصم منك الشهر ده</span>
+      <strong id="deduction-month">0 جنيه</strong>
+      <span class="deduction-all" id="deduction-all">الإجمالي كله: 0 جنيه</span>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="btn-new-deduction">سجّل خصم</button>
+
+    <ul class="entry-list" id="deduction-list"></ul>
+    <div class="list-empty-box" id="deduction-empty">
+      <h2>مفيش خصومات مسجّلة</h2>
+      <p>لو اتخصم منك جنيه، سجّله هنا في نفس اللحظة. بعد أسبوع مش هتفتكر الرقم ولا السبب.</p>
+    </div>
+  </section>
+
+  <!-- ================= بنزين ================= -->
+  <section class="view" id="view-fuel" hidden>
+    <h1 class="view-title">بنزين</h1>
+    <p class="view-sub">حاسبة صغيرة للمشوار اللي جاي، وللاستهلاك الحقيقي لموتوسيكلك.</p>
+
+    <div class="seg-tabs" role="tablist" aria-label="الحاسبات">
+      <button type="button" role="tab" id="ctab-trip" aria-controls="cpanel-trip" aria-selected="true" class="seg-tab is-active">مشوار</button>
+      <button type="button" role="tab" id="ctab-use" aria-controls="cpanel-use" aria-selected="false" class="seg-tab">استهلاك</button>
+    </div>
+
+    <div class="panel" id="cpanel-trip" role="tabpanel" aria-labelledby="ctab-trip">
+      <div class="field">
+        <label for="c-km">المشوار كام كيلو؟</label>
+        <input id="c-km" type="text" inputmode="decimal" autocomplete="off" value="10">
+      </div>
+      <div class="seg">
+        <button type="button" class="seg-btn is-active" data-round="one" aria-pressed="true">رايح بس</button>
+        <button type="button" class="seg-btn" data-round="both" aria-pressed="false">رايح جاي</button>
+      </div>
+      <div class="result">
+        <p class="result-label">البنزين في المشوار</p>
+        <p class="result-value"><span class="num" id="c-cost">—</span><span class="unit">جنيه</span></p>
+        <p class="result-prompt" id="c-prompt">اكتب سعر اللتر في الإعدادات عشان الرقم يطلع.</p>
+        <dl class="facts" id="c-facts"></dl>
+      </div>
+    </div>
+
+    <div class="panel" id="cpanel-use" role="tabpanel" aria-labelledby="ctab-use" hidden>
+      <div class="field">
+        <label for="u-km">مشيت كام كيلو؟</label>
+        <input id="u-km" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+      </div>
+      <div class="field">
+        <label for="u-litres">حطيت كام لتر؟</label>
+        <input id="u-litres" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+      </div>
+      <div class="result">
+        <p class="result-label">بتعمل كام كيلو في اللتر</p>
+        <p class="result-value"><span class="num" id="u-kmpl">—</span><span class="unit">كم / لتر</span></p>
+        <p class="result-prompt" id="u-prompt">اكتب الكيلو واللترات عشان الرقم يطلع.</p>
+        <dl class="facts" id="u-facts"></dl>
+      </div>
+      <div class="how">
+        <h3>إزاي تقيسها صح</h3>
+        <ol class="steps">
+          <li>املا التنك للآخر، وصفّر عداد الرحلات.</li>
+          <li>امشي عادي، ولما تحب تقيس ارجع املا التنك للآخر تاني.</li>
+          <li>اكتب المسافة واللترات اللي دخلت في التفويلة التانية.</li>
+        </ol>
+        <button type="button" class="btn btn-soft" id="btn-use-kmpl">استخدم الرقم ده في حساب البنزين</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="tabbar" aria-label="أقسام التطبيق">
+  <button type="button" class="tab is-active" data-view="today" aria-current="page">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.4" y="5.2" width="17.2" height="15.4" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M3.4 10h17.2M8 3.4v3.6M16 3.4v3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>اليوم</span>
+  </button>
+  <button type="button" class="tab" data-view="history">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 16V9.6M12 16V5.6M17 16v-4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>السجل</span>
+  </button>
+  <button type="button" class="tab" data-view="deductions">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.8"/><path d="M8.6 12h6.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    <span>الخصومات</span>
+  </button>
+  <button type="button" class="tab" data-view="fuel">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5.6 20.4V6a2.4 2.4 0 0 1 2.4-2.4h3.6A2.4 2.4 0 0 1 14 6v14.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4.4 20.4h11.2M14 9.6h1.8a2 2 0 0 1 2 2v4.2a1.8 1.8 0 0 0 3.6 0V9.4L18.6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>بنزين</span>
+  </button>
+</nav>
+
+<div class="backdrop" id="backdrop" hidden></div>
+
+<!-- أوردر -->
+<section class="sheet" id="sheet-order" role="dialog" aria-modal="true" aria-labelledby="sheet-order-title" hidden>
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <h2 id="sheet-order-title">أوردر جديد</h2>
+    <button type="button" class="icon-btn" data-close-sheet aria-label="اقفل">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <div class="seg seg-pay" role="group" aria-label="العميل دفع إزاي">
+    <button type="button" class="seg-btn is-active" data-pay="cash" aria-pressed="true">كاش</button>
+    <button type="button" class="seg-btn" data-pay="card" aria-pressed="false">كارد / أونلاين</button>
+  </div>
+
+  <div class="field" id="collected-field">
+    <label for="o-collected">العميل دفع كام كاش؟</label>
+    <input id="o-collected" type="text" inputmode="decimal" autocomplete="off" placeholder="0" class="input-xl">
+  </div>
+
+  <div class="field">
+    <label for="o-earn">حقك في الأوردر</label>
+    <input id="o-earn" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+  </div>
+
+  <div class="field-row">
+    <div class="field">
+      <label for="o-tip">تبس</label>
+      <input id="o-tip" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+    </div>
+    <div class="field">
+      <label for="o-km">الكيلو</label>
+      <input id="o-km" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+    </div>
+  </div>
+
+  <p class="field-error" id="order-error" hidden></p>
+  <div class="sheet-actions">
+    <button type="button" class="btn btn-primary btn-lg" id="btn-save-order">سجّل الأوردر</button>
+    <button type="button" class="btn btn-ghost" id="btn-order-done">خلصت</button>
+  </div>
+</section>
+
+<!-- خصم -->
+<section class="sheet" id="sheet-deduction" role="dialog" aria-modal="true" aria-labelledby="sheet-deduction-title" hidden>
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <h2 id="sheet-deduction-title">سجّل خصم</h2>
+    <button type="button" class="icon-btn" data-close-sheet aria-label="اقفل">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <p class="sheet-note">اكتب السبب زي ما قالوه لك بالحرف. بعد شهر مش هتفتكر، وهيبقى ده كلامك الوحيد.</p>
+  <div class="field">
+    <label for="d-amount">اتخصم كام؟</label>
+    <input id="d-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0" class="input-xl">
+  </div>
+  <div class="field">
+    <label for="d-reason">السبب</label>
+    <input id="d-reason" type="text" autocomplete="off" placeholder="مثال: تأخير أوردر، تبس، غرامة">
+  </div>
+  <div class="seg" role="group" aria-label="اتخصم من إيه">
+    <button type="button" class="seg-btn is-active" data-from="pay" aria-pressed="true">من أجري</button>
+    <button type="button" class="seg-btn" data-from="cash" aria-pressed="false">من الكاش اللي معايا</button>
+  </div>
+  <p class="field-error" id="deduction-error" hidden></p>
+  <div class="sheet-actions">
+    <button type="button" class="btn btn-primary btn-lg" id="btn-save-deduction">سجّل الخصم</button>
+    <button type="button" class="btn btn-ghost" data-close-sheet>إلغاء</button>
+  </div>
+</section>
+
+<!-- تسليم كاش -->
+<section class="sheet" id="sheet-handover" role="dialog" aria-modal="true" aria-labelledby="sheet-handover-title" hidden>
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <h2 id="sheet-handover-title">سلّمت كاش</h2>
+    <button type="button" class="icon-btn" data-close-sheet aria-label="اقفل">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <p class="sheet-note">الكاش اللي سلّمته للشركة، أو اللي اتسحب منك في المكتب.</p>
+  <div class="field">
+    <label for="h-amount">المبلغ</label>
+    <input id="h-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0" class="input-xl">
+  </div>
+  <p class="field-error" id="handover-error" hidden></p>
+  <div class="sheet-actions">
+    <button type="button" class="btn btn-primary btn-lg" id="btn-save-handover">سجّل التسليم</button>
+    <button type="button" class="btn btn-ghost" data-close-sheet>إلغاء</button>
+  </div>
+</section>
+
+<!-- استلام -->
+<section class="sheet" id="sheet-payout" role="dialog" aria-modal="true" aria-labelledby="sheet-payout-title" hidden>
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <h2 id="sheet-payout-title">استلمت حقي</h2>
+    <button type="button" class="icon-btn" data-close-sheet aria-label="اقفل">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <p class="sheet-note" id="payout-note">—</p>
+  <div class="field">
+    <label for="p-amount">المبلغ اللي استلمته</label>
+    <input id="p-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0" class="input-xl">
+  </div>
+  <p class="field-error" id="payout-error" hidden></p>
+  <div class="sheet-actions">
+    <button type="button" class="btn btn-primary btn-lg" id="btn-save-payout">سجّل الاستلام</button>
+    <button type="button" class="btn btn-ghost" data-close-sheet>إلغاء</button>
+  </div>
+</section>
+
+<!-- إقفال اليوم -->
+<section class="sheet" id="sheet-endday" role="dialog" aria-modal="true" aria-labelledby="sheet-endday-title" hidden>
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <h2 id="sheet-endday-title">اقفل اليوم</h2>
+    <button type="button" class="icon-btn" data-close-sheet aria-label="اقفل">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <p class="sheet-note" id="endday-summary">—</p>
+  <div class="field">
+    <label for="e-other">مصاريف تانية دفعت من جيبك</label>
+    <input id="e-other" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="e-other-hint">
+    <p class="hint" id="e-other-hint">أكل، شاي، موبايل، أي حاجة غير البنزين.</p>
+  </div>
+  <div class="field">
+    <label for="e-km">مشيت كام كيلو النهاردة؟</label>
+    <input id="e-km" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="e-km-hint">
+    <p class="hint" id="e-km-hint">محسوب من الأوردرات. عدّله لو مشيت أكتر.</p>
+  </div>
+  <div class="sheet-actions">
+    <button type="button" class="btn btn-primary btn-lg" id="btn-confirm-endday">اقفل اليوم</button>
+    <button type="button" class="btn btn-ghost" data-close-sheet>لسه بكمّل</button>
+  </div>
+</section>
+
+<!-- النتيجة -->
+<section class="sheet" id="sheet-closeout" role="dialog" aria-modal="true" aria-labelledby="sheet-closeout-title" hidden>
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <h2 id="sheet-closeout-title">خلاص، قفلت يومك</h2>
+  </div>
+  <div class="result" id="closeout-body"></div>
+  <button type="button" class="btn btn-primary btn-lg" data-close-sheet>تمام</button>
+</section>
+
+<!-- الإعدادات -->
+<section class="sheet" id="sheet-settings" role="dialog" aria-modal="true" aria-labelledby="sheet-settings-title" hidden>
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <h2 id="sheet-settings-title">الإعدادات</h2>
+    <button type="button" class="icon-btn" data-close-sheet aria-label="اقفل">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <div class="field">
+    <label for="s-cap">سقف المحفظة اللي الشركة حاطاه</label>
+    <input id="s-cap" type="text" inputmode="decimal" autocomplete="off" placeholder="مثال: 1500" aria-describedby="s-cap-hint">
+    <p class="hint" id="s-cap-hint">أقصى كاش تقدر تشيله قبل ما المحفظة تتقفل. لو مش عارفه، سيبها فاضية.</p>
+  </div>
+
+  <div class="field">
+    <label for="s-payday">يوم القبض</label>
+    <select id="s-payday">
+      <option value="6">السبت</option>
+      <option value="0">الأحد</option>
+      <option value="1">الاتنين</option>
+      <option value="2">التلات</option>
+      <option value="3">الأربع</option>
+      <option value="4">الخميس</option>
+      <option value="5">الجمعة</option>
+    </select>
+  </div>
+
+  <div class="sheet-block">
+    <h3>البنزين</h3>
+    <div class="chips" role="group" aria-label="نوع المركبة">
+      <button type="button" class="chip" data-vehicle="moto" aria-pressed="true">موتوسيكل</button>
+      <button type="button" class="chip" data-vehicle="car" aria-pressed="false">عربية</button>
+      <button type="button" class="chip" data-vehicle="tuk" aria-pressed="false">توك توك</button>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="s-kmpl">كيلو في اللتر</label>
+        <input id="s-kmpl" type="text" inputmode="decimal" autocomplete="off" placeholder="40">
+      </div>
+      <div class="field">
+        <label for="s-price">سعر اللتر</label>
+        <input id="s-price" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+      </div>
+    </div>
+    <p class="hint">السعر بيتغير كل شوية، وانت اللي بتكتبه. من غير سعر اللتر مش هنعرف نحسب البنزين، وهنقولك كده على طول.</p>
+  </div>
+
+  <div class="sheet-block">
+    <h3>بياناتك</h3>
+    <p class="hint">كل حاجة محفوظة على موبايلك بس، مفيش سيرفر ولا حساب. لو غيّرت الموبايل، صدّر ملف واحتفظ بيه.</p>
+    <div class="sheet-actions">
+      <button type="button" class="btn btn-soft" id="btn-export">صدّر ملف البيانات</button>
+      <button type="button" class="btn btn-soft" id="btn-import">استورد من ملف</button>
+      <input type="file" id="import-file" accept="application/json,.json" hidden>
+    </div>
+    <p class="hint" id="import-note" hidden></p>
+  </div>
+
+  <div class="sheet-block">
+    <h3>مسح البيانات</h3>
+    <p class="hint">بيمسح كل الأوردرات والخصومات والإعدادات من الموبايل. مفيش رجوع بعد كده.</p>
+    <button type="button" class="btn btn-danger-ghost" id="btn-reset">امسح كل حاجة</button>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
