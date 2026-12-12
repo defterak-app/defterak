@@ -1,0 +1,20 @@
+# Cloudflare Pages headers for benzinek.pages.dev
+#
+# The app is one static page with no backend. It needs its own files and the
+# Google Fonts stylesheet, and nothing else: no third-party scripts, no frames,
+# no form posts anywhere.
+
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+/favicon.svg
+  Cache-Control: public, max-age=604800
+
+/src/*
+  Cache-Control: public, max-age=300
