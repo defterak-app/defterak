@@ -1,0 +1,28 @@
+# Dependencies (this project has none, but keep the door closed)
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Build and deploy artefacts
+dist/
+build/
+*.zip
+.deploy/
+
+# Local tooling
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+.vscode/
+.idea/
+*.swp
+.env
+.env.*
+
+# Test and browser scratch space
+coverage/
+.tmp/
+/tmp/
+chrome-profile/
