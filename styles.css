@@ -988,3 +988,39 @@ main {
 
 .entry-amount.is-out { color: var(--danger); }
 .entry-amount.is-in { color: var(--accent-ink); }
+
+/* ---------- legacy notice ---------- */
+
+.legacy-note {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-2);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--accent-wash);
+}
+
+.legacy-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+
+.legacy-body {
+  margin-top: 6px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.legacy-link {
+  color: var(--accent-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legacy-cta {
+  margin-top: 12px;
+  width: 100%;
+}

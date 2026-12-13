@@ -491,6 +491,8 @@ export function createApp({ storage = window.localStorage } = {}) {
     });
 
     $('btn-export').addEventListener('click', exportData);
+    var legacyExport = $('btn-legacy-export');
+    if (legacyExport) legacyExport.addEventListener('click', exportData);
     $('btn-import').addEventListener('click', function () { $('import-file').click(); });
     $('import-file').addEventListener('change', function (event) {
       var file = event.target.files && event.target.files[0];
